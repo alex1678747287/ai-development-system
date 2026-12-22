@@ -1,0 +1,5 @@
+interface:
+  display_name: "Research"
+  short_description: "Research from high-trust sources"
+  default_prompt: "Use $research for the requested scope, following current project\
+    \ conventions and authorization."

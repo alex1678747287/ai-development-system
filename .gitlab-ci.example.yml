@@ -1,0 +1,18 @@
+# GitLab CI 硬门禁：校验 Skills 元数据、链接、脱敏、工作流单测与多宿主安装/Hook 回归
+# 注意：本仓库（ai-development-system）需先绑定至少一个可用 Runner 后才会实际调度执行。
+
+stages:
+  - validate
+
+harness_gate:
+  stage: validate
+  image: python:3.11-slim
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  before_script:
+    - python3 --version
+    - git --version
+  script:
+    - bash -n scripts/install.sh scripts/doctor.sh rules/hooks/pre-commit rules/hooks/pre-push rules/hooks/install-git-hooks.sh
+    - python3 scripts/validate_repo.py

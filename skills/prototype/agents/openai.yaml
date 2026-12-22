@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype"
+  short_description: "Prototype to answer a design question"
+  default_prompt: "Use $prototype for the requested scope, following current project\
+    \ conventions and authorization."

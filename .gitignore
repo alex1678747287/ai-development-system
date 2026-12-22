@@ -1,0 +1,9 @@
+# Local/editor files
+.DS_Store
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+runs/
+config/local*

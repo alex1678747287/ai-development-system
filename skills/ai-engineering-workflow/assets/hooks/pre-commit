@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# 团队通用 Git pre-commit 硬护栏：拦截敏感文件与高置信度密钥/私钥误提交
+set -euo pipefail
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [[ -z "$staged_files" ]]; then
+  exit 0
+fi
+
+# 1. 拦截高危敏感文件名（.example / .sample / .template 除外）
+while IFS= read -r file; do
+  [[ -z "$file" ]] && continue
+  base="$(basename "$file")"
+  case "$base" in
+    *.example|*.sample|*.template|*.example.*|*.sample.*)
+      continue
+      ;;
+  esac
+  if [[ "$base" == ".env" || "$base" == .env.* || "$base" == *.pem || "$base" == *.key || "$base" == *.p12 || "$base" == "id_rsa" || "$base" == "id_ed25519" || "$base" == "opencode.json" ]]; then
+    printf '[HOOK BLOCKED] 禁止提交敏感文件：%s\n' "$file" >&2
+    printf '如确为脱敏模板请改名为 *.example；如需临时跳过仅限本人确认后使用 --no-verify。\n' >&2
+    exit 1
+  fi
+done <<< "$staged_files"
+
+# 2. 扫描暂存区新增行的高置信度密钥/私钥模式（不打印具体密钥值）
+if git diff --cached -U0 -- . ':(exclude)scripts/validate_repo.py' ':(exclude)rules/hooks/*' \
+  | grep -E '^\+' \
+  | grep -Ev '^\+\+\+' \
+  | grep -Eq '(-----BEGIN [A-Z ]*PRIVATE KEY-----|glpat-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{24,})'; then
+  printf '[HOOK BLOCKED] 暂存区新增内容命中高置信度私钥/Token 模式，已阻止提交。\n' >&2
+  printf '请将凭证移至环境变量或系统钥匙串后重试。\n' >&2
+  exit 1
+fi
+
+exit 0

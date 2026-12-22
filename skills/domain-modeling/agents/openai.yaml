@@ -1,0 +1,5 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Build and sharpen a domain model"
+  default_prompt: "Use $domain-modeling for the requested scope, following current\
+    \ project conventions and authorization."

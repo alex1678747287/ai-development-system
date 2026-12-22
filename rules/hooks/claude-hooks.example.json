@@ -1,0 +1,16 @@
+{
+  "_comment": "Claude Code 可选 PreToolUse 护栏示例：复制到 ~/.claude/settings.json 或项目 .claude/settings.json 的 hooks 字段，并将 <REPO_PATH> 替换为本仓库实际路径。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <REPO_PATH>/rules/hooks/guard-command.py"
+          }
+        ]
+      }
+    ]
+  }
+}

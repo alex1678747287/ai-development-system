@@ -1,0 +1,7 @@
+interface:
+  display_name: "Playwright Interactive"
+  short_description: "Debug local web and Electron in the available runtime"
+  icon_small: "./assets/playwright-small.svg"
+  icon_large: "./assets/playwright.png"
+  default_prompt: "Use $playwright-interactive for the requested scope, following\
+    \ current project conventions and authorization."

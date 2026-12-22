@@ -1,0 +1,5 @@
+interface:
+  display_name: "Codebase Design"
+  short_description: "Evaluate module boundaries and interface tradeoffs"
+  default_prompt: "Use $codebase-design for the requested scope, following current\
+    \ project conventions and authorization."

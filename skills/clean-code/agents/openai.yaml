@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码质量与编码规范"
+  short_description: "根据现有项目约定处理命名、复杂度、错误路径和格式检查"
+  default_prompt: "使用 $clean-code 检查本次改动的命名、可读性、错误处理和语言规范。"

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 团队通用 Git pre-push 硬护栏：禁止本地直接推送到受保护主分支 main / master，并运行统一验证入口快速层
+set -euo pipefail
+
+zero_sha='^0+$'
+has_update=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [[ -z "${remote_ref:-}" ]] && continue
+  if [[ "$remote_ref" == "refs/heads/main" || "$remote_ref" == "refs/heads/master" ]]; then
+    printf '[HOOK BLOCKED] 禁止直接推送到受保护分支：%s\n' "$remote_ref" >&2
+    printf '请推送到个人开发分支（如 dev-<username>）后通过 GitLab MR 合入主分支。\n' >&2
+    exit 1
+  fi
+  [[ "$local_sha" =~ $zero_sha ]] || has_update=1
+done
+
+# 统一验证入口：仓库存在可执行的 scripts/verify 时运行快速层；仅删除远端分支时跳过
+repo_root="$(git rev-parse --show-toplevel)"
+if [[ "$has_update" -eq 1 && -x "${repo_root}/scripts/verify" ]]; then
+  printf '[HOOK] 运行 scripts/verify --quick ...\n' >&2
+  if ! (cd "$repo_root" && ./scripts/verify --quick < /dev/null); then
+    printf '[HOOK BLOCKED] scripts/verify --quick 未通过，已阻止推送。\n' >&2
+    printf '修复后重试；如需临时跳过仅限本人确认后使用 --no-verify。\n' >&2
+    exit 1
+  fi
+fi
+
+exit 0

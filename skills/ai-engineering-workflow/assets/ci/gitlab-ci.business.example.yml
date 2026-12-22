@@ -1,0 +1,54 @@
+# 业务仓库 GitLab CI 最小门禁模板（由 ai-engineering-workflow 首次正式 MR / 首次部署前按需适配）
+# 使用方式：确认目标仓库已绑定可用 GitLab Runner 后，复制为仓库根目录 .gitlab-ci.yml，
+# 只保留与项目技术栈匹配的作业，并通过 GitLab CI Lint API 校验后再合入。
+# 所有作业统一调用仓库根目录 scripts/verify（完整层），与本地 Agent、pre-push 钩子使用同一验证入口；
+# 入口模板见 ai-engineering-workflow 的 assets/verify/verify.example.sh。缺入口时作业失败关闭，不空跑通过。
+
+stages:
+  - validate
+
+.verify_entry:
+  stage: validate
+  script:
+    - test -x scripts/verify || { echo "缺少可执行的 scripts/verify，见 AGENTS.md Agent-Ready 第 3 项"; exit 1; }
+    - scripts/verify
+
+# 示例 A：Python 项目按需启用，非 Python 项目删除本作业
+python_validate:
+  extends: .verify_entry
+  image: python:3.12-slim
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      exists:
+        - pyproject.toml
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      exists:
+        - pyproject.toml
+
+# 示例 B：Node / 前端项目按需启用，非 Node 项目删除本作业
+node_validate:
+  extends: .verify_entry
+  image: node:22-alpine
+  before_script:
+    - apk add --no-cache bash git
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      exists:
+        - package.json
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      exists:
+        - package.json
+
+# 示例 C：Go 项目按需启用，非 Go 项目删除本作业
+go_validate:
+  extends: .verify_entry
+  image: golang:1.23-alpine
+  before_script:
+    - apk add --no-cache bash git
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      exists:
+        - go.mod
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      exists:
+        - go.mod
