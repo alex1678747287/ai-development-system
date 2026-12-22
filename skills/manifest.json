@@ -92,6 +92,12 @@
       "summary": "基于一手文档、源码与可复现证据回答工程技术问题"
     },
     {
+      "name": "last30days",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "调查近 30 天公开讨论、产品反馈与技术趋势，按来源提供证据"
+    },
+    {
       "name": "diagnosing-bugs",
       "tier": "core",
       "category": "engineering",

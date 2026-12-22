@@ -287,9 +287,16 @@ def run_install_and_doctor_regression(errors: list[str]):
         ):
             errors.append("DSH detection or shared workflow backup failed")
             return
-        for name in ("apple-design", "heterogeneous-review", "ai-engineering-workflow"):
+        for name in ("apple-design", "heterogeneous-review", "ai-engineering-workflow", "last30days"):
             if not (h / ".agents/skills" / name / "SKILL.md").is_file():
                 errors.append(f"Default install missing {name}")
+                return
+
+        # Check the portable research engine, not just its skill entry.
+        research = h / ".agents/skills/last30days"
+        for relative in ("LICENSE", "scripts/last30days.py", "scripts/lib/env.py", "references/runtime.md"):
+            if not (research / relative).is_file():
+                errors.append(f"Default install missing last30days/{relative}")
                 return
 
         # Verify NO .bak directories inside host skill scan dirs

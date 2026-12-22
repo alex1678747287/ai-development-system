@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -83,6 +85,27 @@ def check_cli_version(binary: str) -> str | None:
         return cleaned or "已找到可执行文件"
     except Exception:
         return "已找到可执行文件"
+
+
+def research_python() -> str | None:
+    override = os.environ.get("LAST30DAYS_PYTHON")
+    candidates = [override] if override else [
+        sys.executable, "python3.14", "python3.13", "python3.12", "python3", "python",
+    ]
+    for candidate in candidates:
+        exe = shutil.which(candidate)
+        if not exe:
+            continue
+        try:
+            check = subprocess.run(
+                [exe, "-I", "-c", "import sys; sys.exit(sys.version_info < (3, 12))"],
+                capture_output=True, timeout=5,
+            )
+            if check.returncode == 0:
+                return exe
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -232,6 +255,27 @@ def main(argv: list[str] | None = None) -> int:
             record("WARN", "host_dsh", "DSH 的逆向模式隐藏了默认技能根，请核对 includeDefaultRoots")
         elif agents_rules.is_file() and (roots[0] / "SKILL.md").is_file():
             record("PASS", "host_dsh", "DSH 默认共享目录已有规则和工作流入口")
+
+    research = agents_skills / "last30days"
+    if research.is_dir():
+        source_dir = REPO_ROOT / "skills/last30days"
+        drift = []
+        for file in source_dir.rglob("*"):
+            if not file.is_file() or "__pycache__" in file.parts or file.name == ".DS_Store":
+                continue
+            relative = file.relative_to(source_dir)
+            installed = research / relative
+            if not installed.is_file() or installed.read_bytes() != file.read_bytes():
+                drift.append(str(relative))
+        if drift:
+            record("FAIL", "last30days", "调研技能文件缺失或过期 " + ", ".join(sorted(drift)))
+        else:
+            record("PASS", "last30days", "调研引擎和参考文件与仓库一致")
+        runtime = research_python()
+        if runtime:
+            record("PASS", "last30days_python", runtime)
+        else:
+            record("WARN", "last30days_python", "使用近期调研前需安装 Python 3.12+ 或指定 LAST30DAYS_PYTHON")
 
     # 5. CLI checks
     if not args.as_json:

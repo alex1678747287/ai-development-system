@@ -65,13 +65,13 @@
 ### 4.1 安装与更新常用参数
 
 ```bash
-# 跨平台标准安装（macOS / Linux / Windows 通用，默认 35 个 Core 技能 + 自动检测宿主）
+# 跨平台标准安装（macOS / Linux / Windows 通用，默认 36 个 Core 技能 + 自动检测宿主）
 python3 scripts/install.py --username <你的GitLab用户名>
 
 # macOS / Linux 也可直接用薄包装脚本（效果完全等价）
 bash scripts/install.sh --username <你的GitLab用户名>
 
-# 全量安装（全部 61 个技能，自动跳过与 Antigravity 已装插件重名的技能）
+# 全量安装（全部 62 个技能，自动跳过与 Antigravity 已装插件重名的技能）
 python3 scripts/install.py --profile all
 
 # 按角色追加分类（严格校验合法分类：frontend / design-tools / browser / quality / backend-go / database / assistants / meta）
