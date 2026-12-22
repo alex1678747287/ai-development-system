@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Explore material decisions in a requested deep interview"
+  default_prompt: "Use $grilling for the requested scope, following current project\
+    \ conventions and authorization."

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+  printf 'Usage: %s <CSS file or glob> [more files or globs]\n' "$0" >&2
+  exit 2
+fi
+
+skill_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if command -v stylelint >/dev/null 2>&1; then
+  exec stylelint --config "$skill_dir/stylelint.config.mjs" "$@"
+elif [[ -x "$HOME/.npm-global/bin/stylelint" ]]; then
+  exec "$HOME/.npm-global/bin/stylelint" --config "$skill_dir/stylelint.config.mjs" "$@"
+else
+  printf 'Error: stylelint not found in PATH or ~/.npm-global/bin. Install globally (npm i -g stylelint) or run project script.\n' >&2
+  exit 127
+fi

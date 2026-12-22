@@ -1,0 +1,6 @@
+interface:
+  display_name: "产品逐项核对"
+  short_description: "逐项核对菜单与二级流程，沉淀开发规格并按需配合 OpenCode 审查"
+  default_prompt: "使用 $product-review-dialogue，从当前未确认的功能点继续，先给建议和依据，再逐项核对并更新已授权的原型与开发规格。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Playwright CLI Skill"
+  short_description: "Use an installed CLI for scoped browser verification"
+  icon_small: "./assets/playwright-small.svg"
+  icon_large: "./assets/playwright.png"
+  default_prompt: "Use $playwright for the requested scope, following current project\
+    \ conventions and authorization."

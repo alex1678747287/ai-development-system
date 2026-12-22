@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Engineering Workflow"
+  short_description: "Apply reusable AI task workflow across projects"
+  default_prompt: "Use the reusable AI engineering workflow for this repository task."

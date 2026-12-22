@@ -1,0 +1,371 @@
+{
+  "schema": "team-skills-manifest/v1",
+  "skills": [
+    {
+      "name": "ai-engineering-workflow",
+      "tier": "core",
+      "category": "workflow",
+      "summary": "统一工程主入口（Adopt 接入 / Implement 实现 / Govern 治理）与门禁脚本"
+    },
+    {
+      "name": "project-init",
+      "tier": "core",
+      "category": "workflow",
+      "summary": "基于真实代码事实初始化或更新仓库 AGENTS.md"
+    },
+    {
+      "name": "new-project",
+      "tier": "core",
+      "category": "planning",
+      "summary": "新项目或重大功能三闸确认（需求 → 设计 → 任务，确认前不写实现代码）"
+    },
+    {
+      "name": "grilling",
+      "tier": "core",
+      "category": "planning",
+      "summary": "存在关键分歧或高风险假设时做一次一问带推荐项的决策访谈"
+    },
+    {
+      "name": "product-review-dialogue",
+      "tier": "core",
+      "category": "planning",
+      "summary": "逐项核对菜单、页面、字段、权限与异常，确认后沉淀规格"
+    },
+    {
+      "name": "to-spec",
+      "tier": "core",
+      "category": "planning",
+      "summary": "将已确认需求收敛写入项目既有规格体系"
+    },
+    {
+      "name": "codebase-design",
+      "tier": "core",
+      "category": "architecture",
+      "summary": "分析模块边界、接口、可测试性与依赖取舍"
+    },
+    {
+      "name": "domain-modeling",
+      "tier": "core",
+      "category": "architecture",
+      "summary": "澄清核心业务概念、实体、状态机与不变量"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "tier": "core",
+      "category": "architecture",
+      "summary": "评估目标架构区域的维护痛点并提出聚焦重构方案"
+    },
+    {
+      "name": "software-architecture",
+      "tier": "core",
+      "category": "architecture",
+      "summary": "系统选型、模块归属、依赖方向与变更耦合分析"
+    },
+    {
+      "name": "api-and-interface-design",
+      "tier": "core",
+      "category": "architecture",
+      "summary": "接口契约、数据与状态归属、兼容性和设计模式选型"
+    },
+    {
+      "name": "clean-code",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "命名、复杂条件、错误传播和项目语言规范"
+    },
+    {
+      "name": "safe-refactoring",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "对照新旧行为和副作用，验证兼容与回退"
+    },
+    {
+      "name": "reliability-engineering",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "校验幂等、异步故障恢复、版本兼容和回退条件"
+    },
+    {
+      "name": "research",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "基于一手文档、源码与可复现证据回答工程技术问题"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "针对疑难/间歇性/反复失败的 Bug 做有界实验定位根因"
+    },
+    {
+      "name": "code-review",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "基于指定 diff、调用方与需求审查正确性与回归风险"
+    },
+    {
+      "name": "tdd",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "测试先行红绿重构（仅明确要求 TDD 时使用）"
+    },
+    {
+      "name": "prototype",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "构建最小可运行原型验证具体交互或状态模型假设"
+    },
+    {
+      "name": "resolving-merge-conflicts",
+      "tier": "core",
+      "category": "engineering",
+      "summary": "保留双方意图解决 Git 合并或变基冲突"
+    },
+    {
+      "name": "gitnexus-cli",
+      "tier": "core",
+      "category": "navigation",
+      "summary": "通过本机 GitNexus CLI 检查索引新鲜度并执行调用链/影响面/调试/重构/MR 图谱查询"
+    },
+    {
+      "name": "antd-design-system",
+      "tier": "optional",
+      "category": "frontend",
+      "summary": "采用 Ant Design 6 的既有项目模板与设计令牌检查"
+    },
+    {
+      "name": "taste-design",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "生成面向 Google Stitch 的语义化 DESIGN.md 视觉方向"
+    },
+    {
+      "name": "design-fidelity",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "按图片、截图、HTML、URL 或 Figma 选定稿 1:1 忠实还原实现"
+    },
+    {
+      "name": "ux-auditor",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "前端开发后在真实页面检查布局、操作路径、状态反馈与可用性"
+    },
+    {
+      "name": "ui-check",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "界面改动辅助脚本：文字截断/溢出检测、新增写死样式检测、Stitch 大文件上传/等待/下载"
+    },
+    {
+      "name": "stylelint-audit",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "对 CSS 文件做重复规则、样式与布局隐患只读检查"
+    },
+    {
+      "name": "gitlab-cicd-project-delivery",
+      "tier": "core",
+      "category": "delivery",
+      "summary": "使用 glab 与 git 规范管理 GitLab 分支、MR、CI/CD、版本 Tag 与备份留一清旧"
+    },
+    {
+      "name": "context7-mcp",
+      "tier": "core",
+      "category": "docs",
+      "summary": "通过 Context7 MCP 核对第三方库/框架当前版本官方文档与 API"
+    },
+    {
+      "name": "web-design-guidelines",
+      "tier": "optional",
+      "category": "frontend",
+      "summary": "按 Web Interface Guidelines 审计界面可访问性与交互规范"
+    },
+    {
+      "name": "explain-interface",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "拆解参考界面的结构、布局与样式构建方式（点名时使用）"
+    },
+    {
+      "name": "variant",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "在真实页面中对比同一组件的多个实现变体（点名时使用）"
+    },
+    {
+      "name": "ui-craft",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "把“丝滑/高级”等模糊质感词转成具名技法、具体规格与可证伪检查"
+    },
+    {
+      "name": "design-md",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "分析 Stitch 项目并提炼语义化 DESIGN.md 设计系统"
+    },
+    {
+      "name": "enhance-prompt",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "将模糊 UI 想法增强为结构化的 Stitch 出稿提示词"
+    },
+    {
+      "name": "extract-design-md",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "从已有页面或设计稿提取标准 DESIGN.md 规范"
+    },
+    {
+      "name": "generate-design",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "使用 Google Stitch MCP 生成、编辑界面或产出多个视觉变体"
+    },
+    {
+      "name": "manage-design-system",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "在 Google Stitch 中创建、更新与应用设计系统资产"
+    },
+    {
+      "name": "figma",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "通过 Figma MCP 拉取设计上下文、截图、变量与资产并转译代码"
+    },
+    {
+      "name": "figma-code-connect-components",
+      "tier": "optional",
+      "category": "design-tools",
+      "summary": "建立 Figma 组件与代码仓库组件的 Code Connect 映射"
+    },
+    {
+      "name": "playwright",
+      "tier": "optional",
+      "category": "browser",
+      "summary": "在已安装 Playwright CLI 下执行真实浏览器端到端检查"
+    },
+    {
+      "name": "playwright-interactive",
+      "tier": "optional",
+      "category": "browser",
+      "summary": "使用持久化 Playwright 运行时调试 Web / Electron 交互"
+    },
+    {
+      "name": "agent-browser",
+      "tier": "optional",
+      "category": "browser",
+      "summary": "基于无障碍树 snapshot-and-ref (@eN) 的轻量无头浏览器 CLI 自动化"
+    },
+    {
+      "name": "chrome-cdp",
+      "tier": "optional",
+      "category": "browser",
+      "summary": "经授权后通过 CDP 连接本机已登录 Chrome 标签页进行调试与检查"
+    },
+    {
+      "name": "check-drift",
+      "tier": "optional",
+      "category": "quality",
+      "summary": "对照 openspec/project.md 锚点只读检查需求偏离、遗漏与范围蔓延"
+    },
+    {
+      "name": "deploy-precheck",
+      "tier": "optional",
+      "category": "quality",
+      "summary": "部署前只读体检（Git 状态、构建类型、测试、密钥扫描、容器配置）输出 go/no-go"
+    },
+    {
+      "name": "golang-concurrency",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 并发模式、goroutine 生命周期、channel/锁选择与竞态排查"
+    },
+    {
+      "name": "golang-context",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go context.Context 跨层传递、取消、超时与 WithoutCancel 规范"
+    },
+    {
+      "name": "golang-database",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 数据库访问、参数化查询、事务隔离、连接池与批处理规范"
+    },
+    {
+      "name": "golang-error-handling",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 错误包装、哨兵错误、错误分类与边界处理规范"
+    },
+    {
+      "name": "golang-observability",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 结构化日志、指标与分布式追踪可观测性规范"
+    },
+    {
+      "name": "golang-project-layout",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 仓库目录结构、cmd/internal/pkg 边界与模块拆分指南"
+    },
+    {
+      "name": "golang-testing",
+      "tier": "optional",
+      "category": "backend-go",
+      "summary": "Go 表驱动测试、并行测试、fuzz、goleak 与集成测试规范"
+    },
+    {
+      "name": "database-optimizer",
+      "tier": "optional",
+      "category": "database",
+      "summary": "慢查询分析、执行计划解读、索引设计与锁竞争优化"
+    },
+    {
+      "name": "zcode-cli",
+      "tier": "optional",
+      "category": "assistants",
+      "summary": "通过 zcode-agent MCP（默认）或 CLI 委派长任务或独立审查并核验结果"
+    },
+    {
+      "name": "opencode-assistant",
+      "tier": "optional",
+      "category": "assistants",
+      "summary": "按需调用 OpenCode CLI 做脱敏独立分析与第一性原理对抗审查"
+    },
+    {
+      "name": "writing-great-skills",
+      "tier": "optional",
+      "category": "meta",
+      "summary": "团队编写高信噪比、跨宿主可复用 Skill 的结构与触发规范"
+    },
+    {
+      "name": "apple-design",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "新项目界面设计、Apple HIG 风格、令牌和可访问性检查"
+    },
+    {
+      "name": "heterogeneous-review",
+      "tier": "core",
+      "category": "quality",
+      "summary": "跨模型只读审查，独立查找反例并核对证据"
+    },
+    {
+      "name": "interface-review",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "按改动范围审查界面与交互"
+    },
+    {
+      "name": "state-machine",
+      "tier": "core",
+      "category": "frontend",
+      "summary": "在临时页面逐个验证界面状态"
+    }
+  ]
+}

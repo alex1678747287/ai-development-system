@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Review working-tree and branch diffs for correctness"
+  default_prompt: "Use $code-review for the requested scope, following current project\
+    \ conventions and authorization."

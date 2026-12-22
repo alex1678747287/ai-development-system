@@ -1,0 +1,4 @@
+interface:
+  display_name: "安全重构"
+  short_description: "保护现有业务行为，用新旧结果对照验证重构及迁移的兼容性"
+  default_prompt: "使用 $safe-refactoring 设计一次保持现有行为的重构并说明如何验证和回退。"

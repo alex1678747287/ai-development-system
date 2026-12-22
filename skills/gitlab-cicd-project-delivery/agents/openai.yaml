@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitLab CI/CD 项目交付"
+  short_description: "统一项目接入、开发记录与 GitLab CI/CD 直部署"
+  default_prompt: "Use $gitlab-cicd-project-delivery to onboard this project to GitLab and define a safe CI/CD delivery workflow without Coolify."

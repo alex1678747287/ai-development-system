@@ -1,0 +1,11 @@
+---
+description: 加载团队统一 AI 工程规范（AGENTS.md 唯一真源）
+alwaysApply: true
+---
+
+本仓库与团队统一遵循：
+1. 全局规则唯一真源：`~/.agents/AGENTS.md`
+2. 项目规则唯一真源：仓库根目录 `AGENTS.md`（以及 `aiDoc/` 文档地图）
+3. 工程工作流与技能入口：`~/.agents/skills/ai-engineering-workflow/SKILL.md` 及同目录下的团队共享 Skills
+
+请按任务分级（S / M / L）与 `ai-engineering-workflow`（Adopt / Implement / Govern）执行，不在 `.cursor/rules/` 中重复维护第二套全量规则。

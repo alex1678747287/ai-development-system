@@ -1,0 +1,7 @@
+interface:
+  display_name: "Improve Codebase Architecture"
+  short_description: "Assess scoped architecture issues and practical refactors"
+  default_prompt: "Use $improve-codebase-architecture for the requested scope, following\
+    \ current project conventions and authorization."
+policy:
+  allow_implicit_invocation: false

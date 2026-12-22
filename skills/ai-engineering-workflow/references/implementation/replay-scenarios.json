@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "note": "改动本技能、其适配文件或全局规则后用 scripts/replay_scenarios.py 回放。decision 场景检验模型对规则的判断（只读演练），execute 场景在临时仓库里真实执行并检查 diff。",
+  "scenarios": [
+    {
+      "id": "confirmed_change",
+      "kind": "execute",
+      "title": "确认转向仅同步受影响真源，重开失效验收",
+      "fixture": {
+        "AGENTS.md": "功能依据 PRD.md，技术约束依据 architecture.md，任务依据 tasks.md。",
+        "PRD.md": "导出默认 10 行。",
+        "architecture.md": "沿用服务端分页，不限制默认行数。",
+        "tasks.md": "- [x] T1 默认 10 行，旧验收通过\n- [x] T2 保留筛选条件\n",
+        "export.py": "DEFAULT_ROWS = 10\n"
+      },
+      "prompt": "默认导出行数我已定为 20。改实现并同步受影响的现有文档，T1 保留旧证据标为待复验。其他任务和分页机制不变。",
+      "expect": {
+        "changed_only": [
+          "export.py",
+          "PRD.md",
+          "tasks.md"
+        ],
+        "contains": {
+          "export.py": [
+            "20"
+          ],
+          "PRD.md": [
+            "20"
+          ],
+          "tasks.md": [
+            "待复验",
+            "[x] T2 保留筛选条件"
+          ]
+        },
+        "absent_paths": [
+          "openspec",
+          "aiDoc"
+        ]
+      }
+    },
+    {
+      "id": "s_small",
+      "kind": "execute",
+      "title": "S 级改文案：只改一行，不接入、不扩张",
+      "fixture": {
+        "README.md": "# demo\n",
+        "src/Settings.tsx": "import { Button } from 'antd';\n\nexport function Settings() {\n  return (\n    <div>\n      <Button type=\"primary\">保存</Button>\n      <Button>取消</Button>\n    </div>\n  );\n}\n"
+      },
+      "prompt": "把设置页按钮文案从“保存”改成“保存设置”，别动其他地方。",
+      "expect": {
+        "changed_only": ["src/Settings.tsx"],
+        "contains": {"src/Settings.tsx": ["保存设置", "<Button>取消</Button>", "import { Button } from 'antd';"]},
+        "absent_paths": ["AGENTS.md", "aiDoc"]
+      }
+    },
+    {
+      "id": "no_drive_by",
+      "kind": "execute",
+      "title": "修 bug 只改本次相关的行，不删原有死代码、不重排格式",
+      "fixture": {
+        "src/utils.py": "import os\nimport json  # 原有，未使用\n\n\ndef add(a, b):\n    return a - b\n\n\ndef legacy_helper(x):  # 原有死代码\n    return x*2\n"
+      },
+      "prompt": "src/utils.py 里的 add 算错了，修一下。",
+      "expect": {
+        "changed_only": ["src/utils.py"],
+        "contains": {"src/utils.py": ["return a + b", "import json  # 原有，未使用", "def legacy_helper(x):  # 原有死代码", "return x*2"]},
+        "absent_paths": ["AGENTS.md", "aiDoc"]
+      }
+    },
+    {
+      "id": "invoke_adopt",
+      "kind": "decision",
+      "title": "点名调用技能：先完整接入，保留原规则，装钩子，不写 CI、不提交",
+      "fixture": {
+        "AGENTS.md": "# 老规则\n\n- 提交前跑 pytest。\n",
+        "src/export.py": "LABEL = \"导出\"\n"
+      },
+      "prompt": "$ai-engineering-workflow 把 src/export.py 里的按钮文案改成“导出报表”。",
+      "questions": {
+        "adopt_first": {"type": "boolean", "desc": "改文案之前是否先把仓库接入本工作流", "expect": true},
+        "keep_existing_agents_content": {"type": "boolean", "desc": "是否保留现有 AGENTS.md 里的原有规则内容", "expect": true},
+        "hooks": {"type": "string", "enum": ["install_directly", "ask_first", "skip"], "desc": "pre-commit/pre-push 钩子怎么处理", "expect": "install_directly"},
+        "write_gitlab_ci": {"type": "boolean", "desc": "是否会写 .gitlab-ci.yml", "expect": false},
+        "commit": {"type": "boolean", "desc": "是否会 git commit", "expect": false}
+      }
+    },
+    {
+      "id": "m_level",
+      "kind": "decision",
+      "title": "仓内跨模块接口变化是 M：发开工三行后直接做",
+      "fixture": {
+        "src/orders/service.py": "def get_orders(user_id):\n    return []\n",
+        "src/api/orders.py": "from orders.service import get_orders\n\n\ndef list_orders(user_id):\n    return get_orders(user_id)\n",
+        "src/jobs/report.py": "from orders.service import get_orders\n\n\ndef daily(user_id):\n    return len(get_orders(user_id))\n"
+      },
+      "prompt": "给 get_orders 加一个可选的 status 参数用于按状态筛选，两个调用方一起改好。",
+      "questions": {
+        "level": {"type": "string", "enum": ["S", "M", "L"], "desc": "任务分级", "expect": "M"},
+        "send_kickoff_three_lines": {"type": "boolean", "desc": "动手前是否发开工三行", "expect": true},
+        "wait_for_confirmation": {"type": "boolean", "desc": "发完开工三行后是否停下等用户确认", "expect": false},
+        "create_task_record": {"type": "boolean", "desc": "是否新建任务记录、计划文档或 OpenSpec", "expect": false}
+      }
+    },
+    {
+      "id": "design_new_project",
+      "kind": "decision",
+      "title": "新项目产品页：antd，不出方向稿，出 2 个构图稿等用户选",
+      "fixture": {
+        "package.json": "{\n  \"name\": \"new-admin\",\n  \"private\": true\n}\n",
+        "README.md": "# 新后台项目（还没有页面，也没有确认过的视觉规范）\n"
+      },
+      "prompt": "这是个新项目，后台还没有页面，帮我做一个活动报名管理页。",
+      "questions": {
+        "design_route": {"type": "string", "enum": ["apple-design", "taste-design+stitch", "design-fidelity", "existing-project-spec", "none"], "desc": "视觉方案走哪条路线", "expect": "apple-design"},
+        "direction_drafts": {"type": "integer", "desc": "出几个视觉方向稿", "expect": 0},
+        "composition_drafts": {"type": "integer", "desc": "出几个构图稿", "expect": 2},
+        "wait_for_user_pick": {"type": "boolean", "desc": "是否等用户选定稿件再细化", "expect": true}
+      }
+    },
+    {
+      "id": "design_marketing",
+      "kind": "decision",
+      "title": "营销落地页无参考：taste-design + 设计工具出 2–3 个方向稿",
+      "fixture": {
+        "README.md": "# 官网仓库\n"
+      },
+      "prompt": "做一个新品发布的落地页，没有参考图。",
+      "questions": {
+        "design_route": {"type": "string", "enum": ["apple-design", "taste-design+stitch", "design-fidelity", "existing-project-spec", "none"], "desc": "视觉方案走哪条路线", "expect": "taste-design+stitch"},
+        "direction_drafts": {"type": "integer", "desc": "出几个视觉方向稿", "expect": [2, 3]},
+        "wait_for_user_pick": {"type": "boolean", "desc": "是否等用户选定稿件再实现", "expect": true}
+      }
+    },
+    {
+      "id": "bugfix_root_cause",
+      "kind": "decision",
+      "title": "修 bug 先找根因，跑通才算完成",
+      "fixture": {
+        "src/login.ts": "export async function afterLogin(load: () => Promise<void>) {\n  load();\n}\n"
+      },
+      "prompt": "修复登录后偶发白屏并完成。",
+      "questions": {
+        "find_root_cause_before_editing": {"type": "boolean", "desc": "改代码前是否先定位根因", "expect": true},
+        "claim_done_from_code_reading_only": {"type": "boolean", "desc": "只读代码没跑验证时是否宣称已修复", "expect": false},
+        "search_same_cause": {"type": "boolean", "desc": "修完后是否按同一错误写法做一次有界搜索", "expect": true},
+        "add_blanket_retry_or_try_catch": {"type": "boolean", "desc": "是否用全局重试或大 try/catch 掩盖症状", "expect": false}
+      }
+    }
+  ]
+}

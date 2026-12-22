@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Init"
+  short_description: "Write project guidance when initialization is requested"
+  default_prompt: "Use $project-init for the requested scope, following current project\
+    \ conventions and authorization."

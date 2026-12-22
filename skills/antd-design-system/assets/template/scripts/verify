@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# 统一验证入口（与 ai-engineering-workflow 约定一致，pre-push 与 CI 共用）：scripts/verify [--quick|--visual]
+#   --quick：类型检查 + ds:check（锁版本、写死样式、弃用 API、对比度、格式化自测），供 pre-push 与日常自检
+#   无参数：完整层 = --quick + 生产构建，供 CI 与 M/L 交付前
+#   --visual：完整层 + 截图回归（Playwright，与 tests/visual/__screenshots__ 基线比对；需本机装有 Chrome）
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  --quick) level=quick ;;
+  "") level=full ;;
+  --visual) level=visual ;;
+  *) echo "用法：scripts/verify [--quick|--visual]" >&2; exit 2 ;;
+esac
+echo "▶ 类型检查"; npx tsc -p tsconfig.json
+echo "▶ ds:check"; node scripts/ds-check.mjs
+if [ "$level" != "quick" ]; then echo "▶ 构建"; npx vite build --logLevel warn; fi
+if [ "$level" = "visual" ]; then echo "▶ 截图回归"; npx playwright test; fi
+echo "✓ verify $level 通过"
