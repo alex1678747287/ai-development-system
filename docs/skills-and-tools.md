@@ -1,12 +1,12 @@
 # 开发技能与工具总览
 
-> 内置 Skills 清单与 [skills/manifest.json](../skills/manifest.json) 保持 100% 一致（共 61 个：35 Core + 26 Optional）。
+> 内置 Skills 清单与 [skills/manifest.json](../skills/manifest.json) 保持 100% 一致（共 62 个：36 Core + 26 Optional）。
 >
 > 通过 `bash scripts/install.sh` 统一落盘到 `~/.agents/skills/`，跨 Codex / Claude Code / Antigravity / DSH / Cursor 复用。
 
 ---
 
-## 一、核心必装层（Core · 35 个，默认安装）
+## 一、核心必装层（Core · 36 个，默认安装）
 
 | Skill | 分类 | 作用 | 典型触发 |
 |---|---|---|---|
@@ -24,6 +24,7 @@
 | [`clean-code`](../skills/clean-code/SKILL.md) | `engineering` | 命名、复杂条件、错误传播和项目语言规范 | 编写或评审业务逻辑，按仓库现有工具检查格式 |
 | [`safe-refactoring`](../skills/safe-refactoring/SKILL.md) | `engineering` | 对照新旧行为和副作用，验证兼容与回退 | 替换关键算法、迁移读写路径或拆分遗留模块 |
 | [`reliability-engineering`](../skills/reliability-engineering/SKILL.md) | `engineering` | 校验幂等、异步故障恢复、版本兼容和回退条件 | 重复回调、任务重试、并发写入或新旧版本混用 |
+| [`last30days`](../skills/last30days/SKILL.md) | `engineering` | 汇总近 30 天公开讨论与反馈，需 Python 3.12+ | 近期口碑、趋势、社区对比 |
 | [`research`](../skills/research/SKILL.md) | `engineering` | 基于一手文档、源码与可复现证据回答工程技术问题 | 技术调研与源码核实 |
 | [`diagnosing-bugs`](../skills/diagnosing-bugs/SKILL.md) | `engineering` | 通过日志证据、可证伪假设与有界实验定位复杂/间歇性 Bug 根因 | 普通修复失败或疑难故障排查 |
 | [`code-review`](../skills/code-review/SKILL.md) | `engineering` | 审查指定 diff 的正确性、需求缺口与边界风险（默认只读） | 代码评审或 MR 自检 |

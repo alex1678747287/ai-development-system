@@ -13,6 +13,7 @@
 |---|---|
 | 把保存按钮改成“保存设置” | 只改目标文案，运行相关检查 |
 | 导出上限已定为 20，同步实现和现有文档 | 只更新受影响的规格和任务，保留旧证据并标明待复验 |
+| `$last30days 过去 30 天开发者对本地 AI 编程工具有哪些反馈？` | 查询近期公开讨论，区分有证据的结论与未覆盖的来源 |
 | 查一下当前任务进度 | 读任务原文，区分清单勾选和已经验收的结果 |
 | 两个会话要同时改这个项目 | 核对分支、工作树与占用。写入冲突时隔离，完成后释放自己的登记 |
 
@@ -108,7 +109,7 @@ flowchart TB
     subgraph SRC["唯一真源（scripts/install.sh 一键同步至 ~/.agents/）"]
         R["~/.agents/AGENTS.md（7大节全局规则 · 13KB 预算加一删一）"]
         L["~/.agents/AGENTS.local.md（个人可选偏好·不越红线）"]
-        S["~/.agents/skills/（61 个开发技能）"]
+        S["~/.agents/skills/（62 个开发技能）"]
     end
 
     subgraph HOSTS["跨工具薄适配（工具无关·体验一致）"]
@@ -164,16 +165,18 @@ cd ai-development-system
 # 2. 先只读预览将要写入或软链的位置（可选）
 python3 scripts/install.py --dry-run
 
-# 3. 安装全局规则 + 35 个核心工程 Skills（填入你的 Git 用户名自动初始化个人分支配置）
+# 3. 安装全局规则 + 36 个核心工程 Skills（填入你的 Git 用户名自动初始化个人分支配置）
 python3 scripts/install.py --username alice  # 把 alice 换成自己的 Git 用户名
 
-# 可选：安装全部 61 个技能，或按角色追加分组（macOS/Linux 也兼容 bash scripts/install.sh）
+# 可选：安装全部 62 个技能，或按角色追加分组（macOS/Linux 也兼容 bash scripts/install.sh）
 # python3 scripts/install.py --profile all
 # python3 scripts/install.py --group backend-go --group database
 
 # 4. 环境自检
 python3 scripts/doctor.py
 ```
+
+默认安装 [last30days 5.1.0](skills/last30days/SKILL.md)。调研引擎需要 Python 3.12+。初次运行直接使用免费公开来源，无需注册。此包不附带浏览器登录提取器或付费密钥。使用登录来源需另行授权对应宿主的连接器。研究文件默认保存在 `~/Documents/Last30Days`。只补装此技能可执行 `python3 scripts/install.py --only last30days --skip-rules`。
 
 升级时在此仓库执行 `git pull --ff-only`，然后重跑安装和自检。已生成的个人规则保留。安装后请重开 AI 会话。
 
@@ -209,7 +212,7 @@ python3 ~/.agents/skills/ai-engineering-workflow/scripts/worktree_guard.py audit
 | [rules/adapters/](rules/adapters/CLAUDE.global.example.md) | Claude Code / Antigravity / DSH / Cursor 薄适配示例（不维护第二套全量规则） |
 | [rules/hooks/](rules/hooks/README.md) | 可选硬护栏 Hooks：跨工具 Git `pre-commit`/`pre-push`（防漏密钥、禁直推 main）+ 宿主 `guard-command.py` |
 | [docs/workflow-guide.md](docs/workflow-guide.md) | **规则与配置细则**：全局规则七大支柱、场景路由表、分层证据口径、CLI/MCP 安装与业务仓接入步骤 |
-| [docs/skills-and-tools.md](docs/skills-and-tools.md) | **技能与工具总览**：61 个内置工程 Skills（35 Core + 26 Optional）与外部 CLI/MCP 边界 |
+| [docs/skills-and-tools.md](docs/skills-and-tools.md) | **技能与工具总览**：62 个内置工程 Skills（36 Core + 26 Optional）与外部 CLI/MCP 边界 |
 | [docs/incident-feedback.md](docs/incident-feedback.md) | **真实故障反哺台账**：将 AI 踩坑沉淀为单测、Hook、lint 或反例的自进化记录 |
 | [skills/](skills/manifest.json) | 工程 Skills 正文、内置 Hooks/CI 资产与四阶段门禁（唯一主入口 [ai-engineering-workflow](skills/ai-engineering-workflow/SKILL.md) / [四阶段落点](skills/ai-engineering-workflow/references/lifecycle-gates.md)） |
 | [scripts/install.py](scripts/install.py) / [install.sh](scripts/install.sh) | 跨平台（macOS / Linux / Windows）一键安装/更新脚本，支持 `--dry-run` / `--json` / `--profile` / `--group` / `--only` / `--username` / `--host-mode` |

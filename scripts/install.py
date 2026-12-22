@@ -552,7 +552,7 @@ class Installer:
         skipped_dups: list[str] = []
 
         for name in selected:
-            if not self.args.force_duplicates and name != "ai-engineering-workflow" and name in plugin_skills:
+            if not self.args.force_duplicates and name not in {"ai-engineering-workflow", "last30days"} and name in plugin_skills:
                 skipped_dups.append(name)
                 self.warn(
                     f"跳过重复技能 {name}：Antigravity 插件已提供（{plugin_skills[name]}），如需强制覆盖请加 --force-duplicates"
